@@ -44,6 +44,7 @@ public class Student {
     public void setMajor(String major) {
         if (major == null || major.isBlank()) {
             System.out.println("Major cannot be empty.");
+            return;
         }
         this.major = major;
     }
