@@ -1,3 +1,4 @@
+// Stores one student's data and validates any changes to it
 public class Student {
     private String name;
     private String id;
@@ -5,6 +6,7 @@ public class Student {
     private double gpa;
     private int credits;
 
+    // A new student starts with no GPA score or credits
     public Student(String name, String id, String major) {
         setName(name);
         setId(id);
@@ -17,6 +19,7 @@ public class Student {
         return name;
     }
 
+    // Setters reject empty text
     public void setName(String name) {
         if (name == null || name.isBlank()) {
             System.out.println("Name cannot be empty.");
@@ -53,6 +56,7 @@ public class Student {
         return gpa;
     }
 
+    // Reuses updateGPA so the same check applies
     public void setGpa(double gpa) {
         updateGPA(gpa);
     }
@@ -61,6 +65,7 @@ public class Student {
         return credits;
     }
 
+    // Replaces the total, which cannot be negative
     public void setCredits(int credits) {
         if (credits < 0) {
             System.out.println("Credits cannot be negative.");
@@ -69,6 +74,7 @@ public class Student {
         this.credits = credits;
     }
 
+    // Adds to the current total
     public void addCredits(int c) {
         if (c < 0) {
             System.out.println("Cannot add negative credits.");
@@ -77,6 +83,7 @@ public class Student {
         credits = credits + c;
     }
 
+    // GPA must be between 0.0 and 4.0
     public void updateGPA(double newGPA) {
         if (newGPA < 0.0 || newGPA > 4.0) {
             System.out.println("GPA must be between 0.0 and 4.0");
@@ -85,6 +92,7 @@ public class Student {
         gpa = newGPA;
     }
 
+    // Honors requires a GPA of at least 3.5
     public boolean isHonors() {
         return gpa >= 3.5;
     }
